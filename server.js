@@ -18,7 +18,7 @@ app.use(express.json());
 // Serve static files from public folder
 app.use(express.static(path.join(__dirname, 'public')));
 
-// ✅ ADD MIDDLEWARE HERE: Log every request
+// Custom middleware to log every request
 app.use((req, res, next) => {
     console.log(`${new Date().toISOString()} - ${req.method} ${req.url}`);
     next();
@@ -33,19 +33,21 @@ mongoose.connect(process.env.MONGODB_URI)
 const studentRoutes = require('./routes/studentRoutes');
 app.use('/students', studentRoutes);
 
-// Basic route
+// ✅ FIXED: Redirect root to students page
 app.get('/', (req, res) => {
-  res.send('Server is working!');
-  console.log('Request received at /');
+    res.redirect('/students');
 });
 
 // Start server
 app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+    console.log(`Server running on http://localhost:${PORT}`);
 });
 
 // Keep process alive
 process.on('SIGINT', () => {
-  console.log('Server shutting down');
-  process.exit(0);
+    console.log('Server shutting down');
+    process.exit(0);
 });
+
+// Export for Vercel deployment
+module.exports = app;
