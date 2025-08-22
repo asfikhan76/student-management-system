@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        form { max-width: 500px; }
+        label { display: block; margin-top: 10px; }
+        input { width: 100%; padding: 8px; margin: 5px 0; }
+        button { background: #2196F3; color: white; padding: 10px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <h1>Edit Student</h1>
+    
+    <form action="/students/edit/<%= student._id %>" method="POST">
+        <div>
+            <label>Name:</label>
+            <input type="text" name="name" value="<%= student.name %>" required>
+        </div>
+        <div>
+            <label>Roll Number:</label>
+            <input type="number" name="rollNumber" value="<%= student.rollNumber %>" required>
+        </div>
+        <div>
+            <label>Email:</label>
+            <input type="email" name="email" value="<%= student.email %>" required>
+        </div>
+        <div>
+            <label>Department:</label>
+            <input type="text" name="department" value="<%= student.department %>" required>
+        </div>
+        <div>
+            <label>GPA (0-4):</label>
+            <input type="number" name="gpa" step="0.01" min="0" max="4" value="<%= student.gpa %>">
+        </div>
+        <button type="submit">Update Student</button>
+    </form>
+    
+    <br>
+    <a href="/students">Back to Students List</a>
+    <script src="/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        form { max-width: 500px; }
+        label { display: block; margin-top: 10px; }
+        input { width: 100%; padding: 8px; margin: 5px 0; }
+        button { background: #4CAF50; color: white; padding: 10px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <h1>Add New Student</h1>
+    
+    <form action="/students/add" method="POST">
+        <div>
+            <label>Name:</label>
+            <input type="text" name="name" required>
+        </div>
+        <div>
+            <label>Roll Number:</label>
+            <input type="number" name="rollNumber" required>
+        </div>
+        <div>
+            <label>Email:</label>
+            <input type="email" name="email" required>
+        </div>
+        <div>
+            <label>Department:</label>
+            <input type="text" name="department" required>
+        </div>
+        <div>
+            <label>GPA (0-4):</label>
+            <input type="number" name="gpa" step="0.01" min="0" max="4">
+        </div>
+        <button type="submit">Add Student</button>
+    </form>
+    
+    <br>
+    <a href="/students">Back to Students List</a>
+    <script src="/js/script.js"></script>
+</body>
+</html>

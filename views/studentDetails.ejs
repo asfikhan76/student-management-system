@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Details - <%= student.name %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .card { 
+            border: 1px solid #ddd; 
+            padding: 20px; 
+            max-width: 500px; 
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .detail-row { margin: 10px 0; }
+        .label { font-weight: bold; color: #555; }
+        .back-btn { 
+            background: #6c757d; 
+            color: white; 
+            padding: 8px 15px; 
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        .edit-btn { 
+            background: #2196F3; 
+            color: white; 
+            padding: 8px 15px; 
+            text-decoration: none;
+            display: inline-block;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Student Details</h1>
+    
+    <div class="card">
+        <div class="detail-row">
+            <span class="label">Name:</span> <%= student.name %>
+        </div>
+        <div class="detail-row">
+            <span class="label">Roll Number:</span> <%= student.rollNumber %>
+        </div>
+        <div class="detail-row">
+            <span class="label">Email:</span> <%= student.email %>
+        </div>
+        <div class="detail-row">
+            <span class="label">Department:</span> <%= student.department %>
+        </div>
+        <div class="detail-row">
+            <span class="label">GPA:</span> <%= student.gpa %>
+        </div>
+        <div class="detail-row">
+            <span class="label">Joined:</span> <%= student.createdAt.toDateString() %>
+        </div>
+    </div>
+
+    <br>
+    <a href="/students" class="back-btn">Back to Students List</a>
+    <a href="/students/edit/<%= student._id %>" class="edit-btn">Edit Student</a>
+    <script src="/js/script.js"></script>
+</body>
+</html>
